@@ -18,5 +18,40 @@ export default function ApiDisplay() {
   // Bonus: error state
   const [error, setError] = useState(null);
 
-  
+  // Runs ONCE on mount (empty dependency array)
+  useEffect(() => {
+    let isMounted = true;
+
+    const fetchPosts = async () => {
+      try {
+        setLoading(true);
+        setError(null);
+
+        // GET request
+        const response = await fetch(API_URL);
+
+        // fetch() only rejects on network failure — check status manually
+        if (!response.ok) {
+          throw new Error(`Request failed with status ${response.status}`);
+        }
+
+        // Parse JSON body
+        const data = await response.json();
+
+        if (isMounted) setPosts(data);
+      } catch (err) {
+        if (isMounted) setError(err.message || 'Something went wrong');
+      } finally {
+        if (isMounted) setLoading(false);
+      }
+    };
+
+    fetchPosts();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+ 
 }
