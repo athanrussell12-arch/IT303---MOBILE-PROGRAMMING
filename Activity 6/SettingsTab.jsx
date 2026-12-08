@@ -9,3 +9,6 @@ import {
 } from 'react-native';
 import { AppContext } from './AppContext';
 
+export default function SettingsTab() {
+
+}
