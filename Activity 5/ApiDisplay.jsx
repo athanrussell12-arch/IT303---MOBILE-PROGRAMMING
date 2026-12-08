@@ -72,5 +72,21 @@ export default function ApiDisplay() {
     );
   }
 
-
+  // Data UI
+  return (
+    <View style={styles.flex}>
+      <Text style={styles.heading}>Posts from JSONPlaceholder</Text>
+      <FlatList
+        data={posts}
+        keyExtractor={(item) => String(item.id)}
+        contentContainerStyle={styles.listContent}
+        renderItem={({ item }) => (
+          <View style={styles.card}>
+            <Text style={styles.cardTitle}>{item.title}</Text>
+            <Text style={styles.cardBody}>{item.body}</Text>
+          </View>
+        )}
+      />
+    </View>
+  );
 }
