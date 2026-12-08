@@ -22,6 +22,56 @@ export default function SettingsTab() {
     updateUsername(trimmed);
   };
 
+  return (
+    <View
+      style={[
+        styles.container,
+        { backgroundColor: isDark ? '#0f172a' : '#f8fafc' },
+      ]}
+    >
+      <Text style={[styles.label, { color: isDark ? '#f8fafc' : '#0f172a' }]}>
+        Display Name
+      </Text>
 
+      <TextInput
+        style={[
+          styles.input,
+          {
+            backgroundColor: isDark ? '#1e293b' : '#ffffff',
+            color: isDark ? '#f8fafc' : '#0f172a',
+            borderColor: isDark ? '#334155' : '#e2e8f0',
+          },
+        ]}
+        value={draft}
+        onChangeText={setDraft}
+        placeholder="Enter your name"
+        placeholderTextColor={isDark ? '#64748b' : '#94a3b8'}
+        editable={!saving}
+      />
+
+      <TouchableOpacity
+        style={[styles.button, saving && styles.buttonDisabled]}
+        onPress={handleSave}
+        disabled={saving}
+      >
+        {saving ? (
+          <ActivityIndicator color="#ffffff" />
+        ) : (
+          <Text style={styles.buttonText}>Save Name</Text>
+        )}
+      </TouchableOpacity>
+
+      <TouchableOpacity
+        style={[styles.button, styles.secondaryButton]}
+        onPress={toggleTheme}
+      >
+        <Text style={styles.buttonText}>
+          Switch to {isDark ? 'Light' : 'Dark'} Theme
+        </Text>
+      </TouchableOpacity>
+
+      {saving && <Text style={styles.saving}>Saving...</Text>}
+      {error && <Text style={styles.error}>{error}</Text>}
+    </View>
+  );
 }
-
