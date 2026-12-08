@@ -1,5 +1,108 @@
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
-
+  container: {
+    flex: 1,
+    backgroundColor: '#f8fafc',
+    padding: 16,
+  },
+  centered: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#f8fafc',
+  },
+  heading: {
+    fontSize: 24,
+    fontWeight: '700',
+    color: '#0f172a',
+    marginTop: 8,
+    marginBottom: 16,
+  },
+  loadingText: {
+    marginTop: 12,
+    fontSize: 15,
+    color: '#475569',
+  },
+  error: {
+    color: '#dc2626',
+    marginBottom: 8,
+  },
+  inputRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  input: {
+    flex: 1,
+    borderWidth: 1,
+    borderColor: '#e2e8f0',
+    borderRadius: 8,
+    backgroundColor: '#ffffff',
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    fontSize: 15,
+    color: '#0f172a',
+  },
+  editInput: {
+    borderWidth: 1,
+    borderColor: '#e2e8f0',
+    borderRadius: 8,
+    backgroundColor: '#f8fafc',
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    fontSize: 15,
+    color: '#0f172a',
+    marginBottom: 10,
+  },
+  addBtn: {
+    marginLeft: 8,
+    backgroundColor: '#2563eb',
+    borderRadius: 8,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+  },
+  listContent: {
+    paddingBottom: 24,
+  },
+  noteCard: {
+    backgroundColor: '#ffffff',
+    borderRadius: 10,
+    padding: 12,
+    marginBottom: 10,
+    borderWidth: 1,
+    borderColor: '#e2e8f0',
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  noteText: {
+    flex: 1,
+    fontSize: 15,
+    color: '#1e293b',
+    marginRight: 8,
+  },
+  smallBtn: {
+    borderRadius: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    marginLeft: 6,
+  },
+  editBtn: { backgroundColor: '#0ea5e9' },
+  deleteBtn: { backgroundColor: '#dc2626' },
+  saveBtn: { backgroundColor: '#16a34a' },
+  cancelBtn: { backgroundColor: '#64748b' },
+  btnText: {
+    color: '#ffffff',
+    fontSize: 13,
+    fontWeight: '600',
+  },
+  empty: {
+    textAlign: 'center',
+    color: '#94a3b8',
+    marginTop: 40,
+    fontSize: 14,
+  },
 });
