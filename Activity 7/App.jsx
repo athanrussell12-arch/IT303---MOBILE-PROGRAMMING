@@ -19,4 +19,25 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  // READ: load saved notes once when the app mounts
+  useEffect(() => {
+    let mounted = true;
+
+    (async () => {
+      try {
+        const stored = await loadNotes();
+        if (mounted) setNotes(stored);
+      } catch (e) {
+        if (mounted) setError(e.message);
+      } finally {
+        if (mounted) setLoading(false);
+      }
+    })();
+
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+
 }
