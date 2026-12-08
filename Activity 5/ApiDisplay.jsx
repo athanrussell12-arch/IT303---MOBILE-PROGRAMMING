@@ -9,3 +9,7 @@ import { styles } from './styles';
 
 // Free public REST API — no API key required
 const API_URL = 'https://jsonplaceholder.typicode.com/posts?_limit=10';
+
+export default function ApiDisplay() {
+  
+}
