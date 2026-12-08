@@ -6,3 +6,21 @@ import HomeTab from './HomeTab';
 import SettingsTab from './SettingsTab';
 
 const Tab = createBottomTabNavigator();
+
+export default function App() {
+  return (
+    <AppProvider>
+      <NavigationContainer>
+        <Tab.Navigator
+          screenOptions={{
+            tabBarActiveTintColor: '#2563eb',
+            headerShown: false,
+          }}
+        >
+          <Tab.Screen name="Home" component={HomeTab} />
+          <Tab.Screen name="Settings" component={SettingsTab} />
+        </Tab.Navigator>
+      </NavigationContainer>
+    </AppProvider>
+  );
+}
