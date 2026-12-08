@@ -50,5 +50,38 @@ export default function App() {
     }
   };
 
+  // CREATE
+  const handleAdd = async () => {
+    const trimmed = text.trim();
+    if (!trimmed) return;
+    const newNote = { id: Date.now().toString(), text: trimmed };
+    setText('');
+    await persist([newNote, ...notes]);
+  };
+
+  // UPDATE
+  const handleUpdate = async (id, newText) => {
+    const next = notes.map((n) =>
+      n.id === id ? { ...n, text: newText } : n
+    );
+    await persist(next);
+  };
+
+  // DELETE
+  const handleDelete = async (id) => {
+    const next = notes.filter((n) => n.id !== id);
+    await persist(next);
+  };
+
+  // Loading UI
+  if (loading) {
+    return (
+      <SafeAreaView style={styles.centered}>
+        <ActivityIndicator size="large" color="#2563eb" />
+        <Text style={styles.loadingText}>Loading saved notes...</Text>
+      </SafeAreaView>
+    );
+  }
+
 
 }
