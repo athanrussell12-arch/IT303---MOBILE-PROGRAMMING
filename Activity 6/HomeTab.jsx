@@ -29,3 +29,17 @@ export default function HomeTab() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 24,
+  },
+  title: { fontSize: 24, fontWeight: '700', marginBottom: 8 },
+  subtitle: { fontSize: 16, marginBottom: 24 },
+  saving: { color: '#2563eb', fontStyle: 'italic', marginBottom: 8 },
+  error: { color: '#dc2626', marginBottom: 8 },
+  hint: { fontSize: 13, textAlign: 'center', marginTop: 24 },
+});
