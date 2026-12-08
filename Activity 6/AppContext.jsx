@@ -23,4 +23,15 @@ export function AppProvider({ children }) {
     }
   };
 
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  };
+
+  return (
+    <AppContext.Provider
+      value={{ theme, username, saving, error, updateUsername, toggleTheme }}
+    >
+      {children}
+    </AppContext.Provider>
+  );
 }
