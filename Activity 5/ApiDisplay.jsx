@@ -53,5 +53,15 @@ export default function ApiDisplay() {
     };
   }, []);
 
- 
+  // Loading UI
+  if (loading) {
+    return (
+      <View style={styles.centered}>
+        <ActivityIndicator size="large" color="#2563eb" />
+        <Text style={styles.loadingText}>Loading...</Text>
+      </View>
+    );
+  }
+
+
 }
