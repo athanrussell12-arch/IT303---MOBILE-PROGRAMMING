@@ -9,4 +9,18 @@ export function AppProvider({ children }) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(null);
 
+  // Simulates an async save so we can show a "Saving..." state
+  const updateUsername = async (newName) => {
+    try {
+      setSaving(true);
+      setError(null);
+      await new Promise((resolve) => setTimeout(resolve, 1000)); // 1s delay
+      setUsername(newName);
+    } catch (e) {
+      setError('Failed to save profile.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
 }
