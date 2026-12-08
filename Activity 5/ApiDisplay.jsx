@@ -63,5 +63,14 @@ export default function ApiDisplay() {
     );
   }
 
+  // Error UI
+  if (error) {
+    return (
+      <View style={styles.centered}>
+        <Text style={styles.errorText}>Error: {error}</Text>
+      </View>
+    );
+  }
+
 
 }
