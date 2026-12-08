@@ -75,3 +75,28 @@ export default function SettingsTab() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: { flex: 1, padding: 24, justifyContent: 'center' },
+  label: { fontSize: 16, fontWeight: '600', marginBottom: 8 },
+  input: {
+    borderWidth: 1,
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    fontSize: 15,
+    marginBottom: 16,
+  },
+  button: {
+    backgroundColor: '#2563eb',
+    borderRadius: 8,
+    paddingVertical: 12,
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  buttonDisabled: { opacity: 0.6 },
+  secondaryButton: { backgroundColor: '#0ea5e9' },
+  buttonText: { color: '#ffffff', fontWeight: '600', fontSize: 15 },
+  saving: { color: '#2563eb', fontStyle: 'italic', marginTop: 8 },
+  error: { color: '#dc2626', marginTop: 8 },
+});
