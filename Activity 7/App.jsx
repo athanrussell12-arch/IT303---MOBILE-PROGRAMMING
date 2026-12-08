@@ -83,5 +83,44 @@ export default function App() {
     );
   }
 
+  return (
+    <SafeAreaView style={styles.container}>
+      <StatusBar barStyle="dark-content" />
+      <Text style={styles.heading}>My Notes</Text>
 
+      <View style={styles.inputRow}>
+        <TextInput
+          style={styles.input}
+          value={text}
+          onChangeText={setText}
+          placeholder="Write a note..."
+          placeholderTextColor="#94a3b8"
+          onSubmitEditing={handleAdd}
+          returnKeyType="done"
+        />
+        <TouchableOpacity style={styles.addBtn} onPress={handleAdd}>
+          <Text style={styles.btnText}>Add</Text>
+        </TouchableOpacity>
+      </View>
+
+      {error && <Text style={styles.error}>{error}</Text>}
+
+      {notes.length === 0 ? (
+        <Text style={styles.empty}>No notes yet. Add one above!</Text>
+      ) : (
+        <FlatList
+          data={notes}
+          keyExtractor={(item) => item.id}
+          renderItem={({ item }) => (
+            <NoteItem
+              note={item}
+              onUpdate={handleUpdate}
+              onDelete={handleDelete}
+            />
+          )}
+          contentContainerStyle={styles.listContent}
+        />
+      )}
+    </SafeAreaView>
+  );
 }
