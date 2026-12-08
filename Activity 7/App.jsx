@@ -39,5 +39,16 @@ export default function App() {
     };
   }, []);
 
+  // Keep state and storage in sync after every change
+  const persist = async (next) => {
+    setNotes(next);
+    try {
+      await saveNotes(next);
+      setError(null);
+    } catch (e) {
+      setError(e.message);
+    }
+  };
+
 
 }
