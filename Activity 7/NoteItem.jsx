@@ -18,5 +18,50 @@ export default function NoteItem({ note, onUpdate, onDelete }) {
     setEditing(false);
   };
 
-
+  return (
+    <View style={styles.noteCard}>
+      {editing ? (
+        <>
+          <TextInput
+            style={styles.editInput}
+            value={draft}
+            onChangeText={setDraft}
+            autoFocus
+          />
+          <View style={styles.row}>
+            <TouchableOpacity
+              style={[styles.smallBtn, styles.saveBtn]}
+              onPress={handleSave}
+            >
+              <Text style={styles.btnText}>Save</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.smallBtn, styles.cancelBtn]}
+              onPress={handleCancel}
+            >
+              <Text style={styles.btnText}>Cancel</Text>
+            </TouchableOpacity>
+          </View>
+        </>
+      ) : (
+        <View style={styles.row}>
+          <Text style={styles.noteText}>{note.text}</Text>
+          <View style={styles.row}>
+            <TouchableOpacity
+              style={[styles.smallBtn, styles.editBtn]}
+              onPress={() => setEditing(true)}
+            >
+              <Text style={styles.btnText}>Edit</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.smallBtn, styles.deleteBtn]}
+              onPress={() => onDelete(note.id)}
+            >
+              <Text style={styles.btnText}>Delete</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      )}
+    </View>
+  );
 }
