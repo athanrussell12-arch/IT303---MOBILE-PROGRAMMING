@@ -6,5 +6,26 @@ export default function HomeTab() {
   const { theme, username, saving, error } = useContext(AppContext);
   const isDark = theme === 'dark';
 
+  return (
+    <View
+      style={[
+        styles.container,
+        { backgroundColor: isDark ? '#0f172a' : '#f8fafc' },
+      ]}
+    >
+      <Text style={[styles.title, { color: isDark ? '#f8fafc' : '#0f172a' }]}>
+        Welcome, {username}!
+      </Text>
+      <Text style={[styles.subtitle, { color: isDark ? '#94a3b8' : '#475569' }]}>
+        Current theme: {theme}
+      </Text>
 
+      {saving && <Text style={styles.saving}>Saving...</Text>}
+      {error && <Text style={styles.error}>{error}</Text>}
+
+      <Text style={[styles.hint, { color: isDark ? '#64748b' : '#94a3b8' }]}>
+        Open the Settings tab to change your name or theme.
+      </Text>
+    </View>
+  );
 }
